@@ -7,10 +7,11 @@ import { TransferRecord } from '../types/transfer';
 
 interface TransferHistoryScreenProps {
   token: string;
+  revision?: number;
   onBack: () => void;
 }
 
-export function TransferHistoryScreen({ token, onBack }: TransferHistoryScreenProps) {
+export function TransferHistoryScreen({ token, revision = 0, onBack }: TransferHistoryScreenProps) {
   const [transfers, setTransfers] = useState<TransferRecord[]>([]);
   const [name, setName] = useState('');
   const [amount, setAmount] = useState('');
@@ -28,7 +29,7 @@ export function TransferHistoryScreen({ token, onBack }: TransferHistoryScreenPr
       .catch(() => { if (active) setError(true); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [token, attempt]);
+  }, [token, attempt, revision]);
 
   const normalizedName = name.trim().toLocaleLowerCase('es');
   const amountFilter = amount.trim();
@@ -73,7 +74,8 @@ export function TransferHistoryScreen({ token, onBack }: TransferHistoryScreenPr
           <Text style={styles.cardText}>CC {transfer.payeer.document}</Text>
           <Text style={styles.cardText}>Valor: {new Intl.NumberFormat('es-CO', { style: 'currency', currency: transfer.currency }).format(transfer.value)} {transfer.currency}</Text>
           <Text style={styles.cardText}>Fecha: {transfer.date}</Text>
-          <Text style={styles.cardText}>Estado: {transfer.status === 'completed' ? 'Realizada' : 'Pendiente (sin ejecución automática)'}</Text>
+          <Text style={styles.cardText}>Estado: {transfer.status === 'completed' ? 'Realizada' : transfer.status === 'failed' ? 'Fallida' : 'Pendiente'}</Text>
+          {transfer.failureReason ? <Text style={styles.cardText}>Motivo: {transfer.failureReason}</Text> : null}
         </View>
       )) : null}
       <Pressable accessibilityRole="button" onPress={onBack} style={styles.button}>

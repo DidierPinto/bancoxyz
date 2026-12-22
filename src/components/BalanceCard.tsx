@@ -7,9 +7,10 @@ import { BalanceResponse } from '../types/balance';
 
 interface BalanceCardProps {
   token: string;
+  revision?: number;
 }
 
-export function BalanceCard({ token }: BalanceCardProps) {
+export function BalanceCard({ token, revision = 0 }: BalanceCardProps) {
   const [balance, setBalance] = useState<BalanceResponse | null>(null);
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -33,7 +34,7 @@ export function BalanceCard({ token }: BalanceCardProps) {
       });
 
     return () => { active = false; };
-  }, [token, attempt]);
+  }, [token, attempt, revision]);
 
   return (
     <View style={styles.card}>

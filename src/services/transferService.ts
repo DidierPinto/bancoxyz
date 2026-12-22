@@ -1,6 +1,6 @@
 import { findDemoAccountByDocument, findDemoAccountByToken } from '../data/demoAccounts';
 import { TransferRecord, TransferRequest, TransferResponse } from '../types/transfer';
-import { getBalance, transferBalance } from './balanceService';
+import { getBalance, InsufficientFundsError, transferBalance } from './balanceService';
 const transfers: Record<string, TransferRecord[]> = Object.create(null);
 
 export class InvalidTransferError extends Error {
@@ -24,6 +24,29 @@ export function isValidTransferDate(value: string, today = getLocalDate()): bool
   date.setUTCFullYear(year, month - 1, day);
   return year >= 1000 && date.getUTCFullYear() === year && date.getUTCMonth() === month - 1
     && date.getUTCDate() === day && value >= today;
+}
+
+/** Procesa una sola vez las transferencias vencidas, en orden de fecha y registro. */
+export function processScheduledTransfers(today = getLocalDate()): number {
+  const due = Object.entries(transfers).flatMap(([token, records]) =>
+    records.filter((record) => record.status === 'scheduled' && record.date <= today)
+      .map((record) => ({ token, record })),
+  ).sort((a, b) => a.record.date.localeCompare(b.record.date));
+
+  for (const { token, record } of due) {
+    try {
+      const recipient = findDemoAccountByDocument(record.payeer.document);
+      if (!recipient) throw new Error('Destinatario no encontrado.');
+      transferBalance(token, recipient.id, record.value);
+      record.status = 'completed';
+    } catch (error) {
+      record.status = 'failed';
+      record.failureReason = error instanceof InsufficientFundsError
+        ? 'Saldo insuficiente.'
+        : 'No fue posible procesar la transferencia.';
+    }
+  }
+  return due.length;
 }
 
 /** Simula POST /transfer. Las transferencias futuras quedan pendientes en memoria. */

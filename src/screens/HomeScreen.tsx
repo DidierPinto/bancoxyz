@@ -7,12 +7,13 @@ import { User } from '../types/auth';
 interface HomeScreenProps {
   user: User;
   token: string;
+  revision: number;
   onTransfer: () => void;
   onHistory: () => void;
   onLogout: () => void;
 }
 
-export function HomeScreen({ user, token, onTransfer, onHistory, onLogout }: HomeScreenProps) {
+export function HomeScreen({ user, token, revision, onTransfer, onHistory, onLogout }: HomeScreenProps) {
   return (
     <View style={styles.container}>
       <Text style={styles.brand}>BancoXYZ</Text>
@@ -20,7 +21,7 @@ export function HomeScreen({ user, token, onTransfer, onHistory, onLogout }: Hom
       <Text style={styles.title}>Hola, {user.name}</Text>
       <Text style={styles.description}>CC {user.documentNumber}</Text>
       <Text style={styles.description}>Inicio de sesión exitoso</Text>
-      <BalanceCard token={token} />
+      <BalanceCard token={token} revision={revision} />
       <Pressable accessibilityRole="button" onPress={onTransfer} style={styles.button}>
         <Text style={styles.buttonText}>Hacer transferencia</Text>
       </Pressable>

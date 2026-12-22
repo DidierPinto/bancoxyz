@@ -35,7 +35,7 @@ export function TransferScreen({ token, onBack }: TransferScreenProps) {
       });
       setSuccess(date.trim() === getLocalDate()
         ? 'Transferencia realizada.'
-        : 'Transferencia programada. No se ejecutará automáticamente.');
+        : 'Transferencia programada. Se procesará en la fecha indicada mientras la aplicación esté activa.');
       setAmount('');
     } catch (caughtError) {
       setError(caughtError instanceof InvalidTransferError || caughtError instanceof InsufficientFundsError

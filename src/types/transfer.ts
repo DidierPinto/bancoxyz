@@ -14,5 +14,6 @@ export interface TransferRecord {
   date: string;
   currency: string;
   payeer: { document: string; name: string };
-  status: 'completed' | 'scheduled';
+  status: 'completed' | 'scheduled' | 'failed';
+  failureReason?: string;
 }

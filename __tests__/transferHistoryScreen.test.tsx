@@ -25,7 +25,7 @@ describe('listado de transferencias', () => {
   it('combina filtros por nombre, valor y fecha y permite limpiarlos', async () => {
     jest.spyOn(transferService, 'getTransferHistory').mockResolvedValue(records);
     await render(<TransferHistoryScreen token="token" onBack={() => {}} />);
-    expect(await screen.findByText('Estado: Pendiente (sin ejecución automática)')).toBeTruthy();
+    expect(await screen.findByText('Estado: Pendiente')).toBeTruthy();
     expect(screen.getAllByText('Marcela')).toHaveLength(2);
     await fireEvent.changeText(screen.getByLabelText('Filtrar por destinatario'), 'mArC');
     await fireEvent.changeText(screen.getByLabelText('Filtrar por valor'), '100000');
