@@ -46,6 +46,12 @@ npm.cmd audit
 
 Las credenciales y el token son exclusivamente de demostración. **No se deben usar para datos reales ni como mecanismo de autenticación de producción.**
 
+## Capturas de pantalla
+
+<img src="docs/screenshots/captura-01.jpg" alt="Captura de la aplicación 1" width="220" /> <img src="docs/screenshots/captura-02.jpg" alt="Captura de la aplicación 2" width="220" /> <img src="docs/screenshots/captura-03.jpg" alt="Captura de la aplicación 3" width="220" />
+
+<img src="docs/screenshots/captura-04.jpg" alt="Captura de la aplicación 4" width="220" /> <img src="docs/screenshots/captura-05.jpg" alt="Captura de la aplicación 5" width="220" /> <img src="docs/screenshots/captura-06.jpg" alt="Captura de la aplicación 6" width="220" />
+
 ## Organización
 
 - `App.tsx`: decide qué pantalla mostrar según la sesión.
