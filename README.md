@@ -1,0 +1,50 @@
+# BancoXYZ
+
+Aplicación de demostración desarrollada con React Native, Expo y TypeScript como prueba técnica. **No se conecta a un banco real.** El proyecto está en desarrollo.
+
+## Requisitos
+
+- Node.js LTS y npm.
+- Un dispositivo con Expo Go compatible o un entorno de emulación de Android/iOS.
+
+## Instalación y ejecución
+
+En una terminal situada en la carpeta del proyecto:
+
+```powershell
+npm.cmd install
+npm.cmd start
+```
+
+Escanea el código QR con Expo Go. En PowerShell se utiliza `npm.cmd` para evitar el bloqueo de `npm.ps1` cuando la política de ejecución impide scripts. En otros entornos puede usarse `npm`.
+
+## Pruebas
+
+```powershell
+npm.cmd test
+```
+
+## Funcionalidad actual
+
+- Inicio de sesión simulado y cierre de sesión; la sesión solo permanece en memoria y se pierde al cerrar la aplicación.
+- Cuentas ficticias de acceso:
+  - Didier: `didier.pinto@bancoxyz` (también `didier.pinto@bancoxyz.com`), contraseña `Banco1234`.
+  - Marcela: `marcela.gonzales@bancoxyz.com`, contraseña `Banco1234` (asignada para la demostración).
+  - Usuario anterior: `usuario@bancoxyz.com`, contraseña `Demo1234`.
+- El correo de Didier sin `.com` se admite únicamente como identificador ficticio; no es una dirección de correo pública estándar.
+- El servicio `src/services/authService.ts` reproduce la estructura de la respuesta de `POST /login` sin realizar solicitudes de red.
+- La pantalla de inicio consulta un saldo ficticio en COP mediante `src/services/balanceService.ts`, que simula `GET /balance` sin conexión de red. Cada cuenta tiene un saldo de demostración independiente y el token simulado identifica la cuenta; no ofrece seguridad real.
+- Las transferencias simuladas funcionan entre Didier (CC `1033`), Marcela (CC `1025`) y Usuario (CC `1234`). El valor se ingresa en pesos enteros y la fecha en `AAAA-MM-DD`.
+- Con fecha de hoy, se descuenta el monto al remitente y se acredita al destinatario. Una fecha futura se registra como pendiente sin descontar, reservar fondos ni ejecutarse automáticamente. Los saldos y transferencias solo viven en memoria en una misma instancia: cerrar sesión no los borra, pero se reinician al reiniciar o recargar la aplicación. No se sincronizan entre dispositivos.
+- El listado y sus filtros aún no están disponibles en la interfaz.
+
+Las credenciales y el token son exclusivamente de demostración. **No se deben usar para datos reales ni como mecanismo de autenticación de producción.**
+
+## Organización
+
+- `App.tsx`: decide qué pantalla mostrar según la sesión.
+- `src/screens/`: pantallas de la aplicación.
+- `src/components/`: componentes reutilizables, como la tarjeta de saldo.
+- `src/services/`: servicios simulados.
+- `src/types/`: contratos de datos.
+- `__tests__/`: pruebas automatizadas.
