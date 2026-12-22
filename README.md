@@ -4,20 +4,60 @@ Aplicación de demostración desarrollada con React Native, Expo y TypeScript co
 
 ## Requisitos
 
-- Node.js LTS y npm. --- Puede instalarse desde https://nodejs.org/es/download Windows Intaller(.msi)
-- Un dispositivo con Expo Go compatible o un entorno de emulación de Android/iOS Descargar Para Android https://play.google.com/store/apps/details?id=host.exp.exponent 
+- **En el computador:** [Node.js LTS](https://nodejs.org/es/download), que incluye npm. En Windows se puede usar el instalador `.msi`. Después de instalarlo, abre una terminal nueva y verifica:
 
-## Instalación y ejecución
+  ```powershell
+  node --version
+  npm.cmd --version
+  ```
 
-En una terminal situada en la carpeta del proyecto: ejemplo C:\bancoxyz ejecutar desde la ruta o directamente en power shell ubicarse en la ruta y ejecutar los siguiente comandos.
+- **En el celular:** Expo Go compatible con la versión del proyecto (Expo SDK 58). Descárgalo desde [Google Play](https://play.google.com/store/apps/details?id=host.exp.exponent), [App Store](https://apps.apple.com/app/expo-go/id982107779) o consulta las versiones disponibles en [Expo Go](https://expo.dev/go).
+- Conexión a Internet para descargar las dependencias y Expo Go. Para conectarse normalmente, el computador y el celular deben estar en la misma red Wi-Fi y permitir la comunicación entre ellos.
+- Git es opcional: solo se necesita para clonar el repositorio; también puedes descargar el ZIP desde GitHub.
 
-``` powershell -- Instalacion
-npm.cmd install
-npm.cmd start -- Este comando ejecuta el servidor que conecta la aplicaicon, se debe escanear el QR generacion con Expo GO
-```
+No es necesario instalar Expo CLI, Jest, Android Studio ni un emulador de forma global para probar la aplicación en un celular con Expo Go.
+
+## Instalación y ejecución en Windows
+
+1. Descarga el proyecto desde [GitHub](https://github.com/DidierPinto/bancoxyz) con **Code > Download ZIP** y extrae el contenido completo. La carpeta puede llamarse `bancoxyz-master`; puedes cambiarle el nombre. También puedes clonarlo si tienes Git instalado.
+2. Abre CMD o PowerShell en la carpeta extraída que contiene `package.json`, `App.tsx` y la carpeta `src`. Por ejemplo, ajusta la ruta según donde lo hayas descargado:
+
+   ```powershell
+   cd "C:\ruta\a\bancoxyz-master"
+   ```
+
+3. **Solo la primera vez en cada copia**, o después de cambiar las dependencias, instálalas:
+
+   ```powershell
+   npm.cmd install --include=dev
+   ```
+
+   Espera a que termine y regrese el símbolo de la terminal. El ZIP y Git no incluyen `node_modules`; este comando instala Expo y las herramientas de prueba como Jest. Las advertencias `npm warn deprecated` no significan por sí solas que la instalación haya fallado; si aparece un error, revísalo antes de continuar.
+
+4. Inicia el servidor de desarrollo:
+
+   ```powershell
+   npm.cmd start
+   ```
+
+   Una vez instaladas las dependencias, en los siguientes inicios basta ejecutar este comando desde la carpeta del proyecto. Espera a que aparezca el código QR y deja la terminal abierta mientras usas la aplicación.
+5. Conecta el celular a la misma red Wi-Fi que el computador. En **Android**, abre Expo Go y usa la opción para escanear el QR. En **iPhone**, escanea el QR con la cámara y abre el enlace en Expo Go. En un iPhone físico, inicia sesión con la misma cuenta de Expo en el computador y en Expo Go; en el computador puedes usar `npx.cmd expo login`. Espera mientras carga la aplicación.
+
+Para detener el servidor, vuelve a la terminal y presiona `Ctrl+C`.
+
+### Si algo no funciona
+
+- **`expo` o `jest` no se reconoce:** comprueba que estás en la carpeta correcta y que `npm.cmd install --include=dev` terminó sin errores. Luego repite `npm.cmd start` o `npm.cmd test`.
+- **El QR aparece pero el celular no conecta:** revisa la red Wi-Fi, desactiva una VPN si interfiere y verifica que el firewall permita la conexión. En redes restringidas puedes detener el servidor y probar `npm.cmd start -- --tunnel`. El túnel puede requerir instalar `@expo/ngrok`, es más lento y expone el servidor mediante una URL pública; úsalo solo en un entorno de confianza. Consulta la [documentación de Expo](https://docs.expo.dev/more/expo-cli/#tunneling).
+- **Expo Go informa que el SDK no es compatible:** instala una versión de Expo Go compatible con el SDK indicado en `package.json`; consulta [Expo Go](https://expo.dev/go).
+- **Faltan archivos como `src`:** extrae de nuevo el ZIP completo, conservando la estructura de carpetas, y ejecuta los comandos dentro de esa copia completa.
+
 ## Pruebas
+
+Después de instalar las dependencias, ejecuta:
+
 ```powershell
-npm.cmd test ----Ejecutar este comando para conocer el estado de la aplicacion 
+npm.cmd test
 ```
 
 ## Auditoría de dependencias
