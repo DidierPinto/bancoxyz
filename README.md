@@ -54,14 +54,14 @@ Para detener el servidor, vuelve a la terminal y presiona `Ctrl+C`.
 
 ## Pruebas
 
-Después de instalar las dependencias, ejecuta:
+Después de instalar las dependencias, ejecuta: --- Estas pruebas solamente para validar si algo no funciona cuando se ejecute el comando que sube el servidor de Expo Go de lo contrario saltarse este paso 
 
 ```powershell
 npm.cmd test
 ```
 ## Funcionalidad actual
-- Inicio de sesión simulado y cierre de sesión; la sesión solo permanece en memoria y se pierde al cerrar la aplicación.
-- Cuentas con la cual se puede probar la aplicacion de acceso:
+- Inicio de sesión simulado y cierre de sesión; la sesión solo permanece en memoria y se pierde al cerrar la aplicación. --- Pueden hacerse las pruebas de transferencia, ver el saldo actualizado, solamente cuando el servidor este arriba y no se cierre la aplicacion 
+- Cuentas con la cual se puede probar la aplicación de acceso: --- Cada usuario cuenta con un saldo disponible diferente puede enviarse o transferir dinero de una cuenta a otra incluso programar una transaccion
   - Didier:  `didier.pinto@bancoxyz.com`,     contraseña `Banco1234`.
   - Marcela: `marcela.gonzales@bancoxyz.com`, contraseña `Banco1234`
   - Usuario: `usuario@bancoxyz.com`,          contraseña `Demo1234`.
