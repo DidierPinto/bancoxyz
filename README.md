@@ -36,7 +36,7 @@ npm.cmd test
 - La pantalla de inicio consulta un saldo ficticio en COP mediante `src/services/balanceService.ts`, que simula `GET /balance` sin conexión de red. Cada cuenta tiene un saldo de demostración independiente y el token simulado identifica la cuenta; no ofrece seguridad real.
 - Las transferencias simuladas funcionan entre Didier (CC `1033`), Marcela (CC `1025`) y Usuario (CC `1234`). El valor se ingresa en pesos enteros y la fecha en `AAAA-MM-DD`.
 - Con fecha de hoy, se descuenta el monto al remitente y se acredita al destinatario. Una fecha futura se registra como pendiente sin descontar, reservar fondos ni ejecutarse automáticamente. Los saldos y transferencias solo viven en memoria en una misma instancia: cerrar sesión no los borra, pero se reinician al reiniciar o recargar la aplicación. No se sincronizan entre dispositivos.
-- El listado y sus filtros aún no están disponibles en la interfaz.
+- El listado muestra las transferencias enviadas y programadas de la cuenta activa. Permite combinar filtros por nombre parcial (sin distinguir mayúsculas), valor exacto en pesos y fecha exacta en formato `AAAA-MM-DD`. Los registros permanecen únicamente en memoria.
 
 Las credenciales y el token son exclusivamente de demostración. **No se deben usar para datos reales ni como mecanismo de autenticación de producción.**
 

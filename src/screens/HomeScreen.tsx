@@ -8,10 +8,11 @@ interface HomeScreenProps {
   user: User;
   token: string;
   onTransfer: () => void;
+  onHistory: () => void;
   onLogout: () => void;
 }
 
-export function HomeScreen({ user, token, onTransfer, onLogout }: HomeScreenProps) {
+export function HomeScreen({ user, token, onTransfer, onHistory, onLogout }: HomeScreenProps) {
   return (
     <View style={styles.container}>
       <Text style={styles.brand}>BancoXYZ</Text>
@@ -22,6 +23,9 @@ export function HomeScreen({ user, token, onTransfer, onLogout }: HomeScreenProp
       <BalanceCard token={token} />
       <Pressable accessibilityRole="button" onPress={onTransfer} style={styles.button}>
         <Text style={styles.buttonText}>Hacer transferencia</Text>
+      </Pressable>
+      <Pressable accessibilityRole="button" onPress={onHistory} style={styles.button}>
+        <Text style={styles.buttonText}>Ver transferencias</Text>
       </Pressable>
       <Pressable accessibilityRole="button" onPress={onLogout} style={styles.button}>
         <Text style={styles.buttonText}>Cerrar sesión</Text>

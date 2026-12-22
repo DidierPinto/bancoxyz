@@ -51,9 +51,14 @@ describe('inicio de sesión', () => {
     await fireEvent.changeText(screen.getByLabelText('Documento del destinatario'), '1234');
     await fireEvent.changeText(screen.getByLabelText('Valor en pesos colombianos'), '50000');
     await fireEvent.press(screen.getByRole('button', { name: 'Confirmar transferencia' }));
-    expect(await screen.findByText('Transferencia simulada realizada.')).toBeTruthy();
+    expect(await screen.findByText('Transferencia realizada.')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Volver al inicio' }));
     expect(await screen.findByText(/2\.450\.000,00/)).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Ver transferencias' }));
+    expect(await screen.findByText('CC 1234')).toBeTruthy();
+    expect(screen.getByText('Estado: Realizada')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Volver al inicio' }));
+    expect(await screen.findByText('CC 1033')).toBeTruthy();
   }, 30000);
 
   it('da la bienvenida a Marcela con sus credenciales simuladas', async () => {
@@ -77,7 +82,7 @@ describe('inicio de sesión', () => {
     await fireEvent.changeText(screen.getByLabelText('Documento del destinatario'), '1025');
     await fireEvent.changeText(screen.getByLabelText('Valor en pesos colombianos'), '100000');
     await fireEvent.press(screen.getByRole('button', { name: 'Confirmar transferencia' }));
-    expect(await screen.findByText('Transferencia simulada realizada.')).toBeTruthy();
+    expect(await screen.findByText('Transferencia realizada.')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Volver al inicio' }));
     expect(await screen.findByText(/2\.350\.000,00/)).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Cerrar sesión' }));

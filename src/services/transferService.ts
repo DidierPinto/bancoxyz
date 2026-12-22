@@ -57,7 +57,7 @@ export async function createTransfer(token: string, request: TransferRequest): P
   return { status: 'success' };
 }
 
-/** Acceso en memoria para la próxima etapa de listado; no es una API persistente. */
+/** Simula GET /transferlist para la cuenta activa; los datos no son persistentes. */
 export async function getTransferHistory(token: string): Promise<TransferRecord[]> {
   await getBalance(token);
   return (transfers[token] ?? []).map((record) => ({ ...record, payeer: { ...record.payeer } }));
