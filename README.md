@@ -59,17 +59,6 @@ Después de instalar las dependencias, ejecuta:
 ```powershell
 npm.cmd test
 ```
-
-## Auditoría de dependencias
-
-La revisión con `npm audit` del 22 de diciembre de 2026 reportó 35 vulnerabilidades: 19 moderadas y 16 altas. El resultado puede cambiar con nuevas versiones y avisos de seguridad.
-No se aplicó `npm audit fix --force`: la herramienta propone cambios incompatibles, incluida una versión anterior de Expo. Las dependencias pendientes de corrección deben revisarse y probarse antes de cualquier uso fuera de esta demostración.
-
-Para consultar el estado actualizado:
-```powershell
-npm.cmd audit
-```
-
 ## Funcionalidad actual
 - Inicio de sesión simulado y cierre de sesión; la sesión solo permanece en memoria y se pierde al cerrar la aplicación.
 - Cuentas con la cual se puede probar la aplicacion de acceso:
