@@ -4,12 +4,12 @@ Aplicación de demostración desarrollada con React Native, Expo y TypeScript co
 
 ## Requisitos
 
-- Node.js LTS y npm.
+- Node.js LTS y npm. --- Puede instalarse desde https://nodejs.org/es/download Windows Intaller(.msi)
 - Un dispositivo con Expo Go compatible o un entorno de emulación de Android/iOS Descargar Para Android https://play.google.com/store/apps/details?id=host.exp.exponent 
 
 ## Instalación y ejecución
 
-En una terminal situada en la carpeta del proyecto: ejemplo C:\bancoxyz
+En una terminal situada en la carpeta del proyecto: ejemplo C:\bancoxyz ejecutar desde la ruta o directamente en power shell ubicarse en la ruta y ejecutar los siguiente comandos.
 
 ``` powershell -- Instalacion
 npm.cmd install
