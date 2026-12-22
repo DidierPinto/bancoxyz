@@ -17,7 +17,7 @@ npm.cmd start -- Este comando ejecuta el servidor que conecta la aplicaicon, se 
 ```
 ## Pruebas
 ```powershell
-npm.cmd test
+npm.cmd test ----Ejecutar este comando para conocer el estado de la aplicacion 
 ```
 
 ## Auditoría de dependencias
