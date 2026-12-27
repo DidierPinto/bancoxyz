@@ -11,11 +11,8 @@ Aplicación de demostración desarrollada con React Native, Expo y TypeScript co
   npm.cmd --version
   ```
 
-- **En el celular:** Expo Go compatible con la versión del proyecto (Expo SDK 58). Descárgalo desde [Google Play](https://play.google.com/store/apps/details?id=host.exp.exponent), [App Store](https://apps.apple.com/app/expo-go/id982107779) o consulta las versiones disponibles en [Expo Go](https://expo.dev/go).
+- **En el celular:** Expo Go compatible con la versión del proyecto (Expo SDK 58). Descárgalo desde [Google Play](https://play.google.com/store/apps/details?id=host.exp.exponent)
 - Conexión a Internet para descargar las dependencias y Expo Go. Para conectarse normalmente, el computador y el celular deben estar en la misma red Wi-Fi y permitir la comunicación entre ellos.
-- Git es opcional: solo se necesita para clonar el repositorio; también puedes descargar el ZIP desde GitHub.
-
-No es necesario instalar Expo CLI, Jest, Android Studio ni un emulador de forma global para probar la aplicación en un celular con Expo Go.
 
 ## Instalación y ejecución en Windows
 
